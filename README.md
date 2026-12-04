@@ -44,8 +44,8 @@ The canonical source directories shipped with this repo are always installed:
 
 | Source directory | What it holds |
 |---|---|
-| `.opencode/skills` | 13 `axion-*` skills, their references and shared contracts |
-| `.opencode/commands` | 9 `speckit.*` commands |
+| `.opencode/skills` | 14 `axion-*` skills, their references and shared contracts |
+| `.opencode/commands` | 10 commands: 9 `speckit.*` commands plus `axion.adopt` |
 | `.specify` | Templates, scripts, manifests and the workflow registry |
 | `.audits` | Audit path convention and report contract |
 | `AGENTS.md` | Repo-level agent instructions template |
@@ -62,8 +62,8 @@ Agent-specific instruction files go to each agent's own config location. Exact t
 
 ## Contents overview
 
-- 13 `axion-*` skills covering design principles, refactoring, testing, security, comment cleanup, ORM and data mapping, UI design, code review, bug fixing, API design, docs, git workflow and observability. See [.opencode/skills/README.md](.opencode/skills/README.md).
-- 9 `speckit.*` commands: `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `checklist`, `implement`, `converge`.
+- 14 `axion-*` skills covering design principles, refactoring, testing, security, comment cleanup, ORM and data mapping, UI design, code review, bug fixing, API design, docs, git workflow, observability and `axion-speckit-adopt` for adopting existing projects. See [.opencode/skills/README.md](.opencode/skills/README.md).
+- 9 `speckit.*` commands: `constitution`, `specify`, `clarify`, `plan`, `tasks`, `analyze`, `checklist`, `implement`, `converge`. `axion.adopt` ships alongside them for adopting existing projects.
 - `.specify` templates and scripts, including [spec-template.md](.specify/templates/spec-template.md) and [create-new-feature.sh](.specify/scripts/bash/create-new-feature.sh).
 - `.audits` contract with a fixed path convention and severity and status rules. See [.audits/README.md](.audits/README.md).
 
@@ -83,7 +83,7 @@ Running `npm test` executes the suite with Node's built-in test runner, and all 
 
 ## Adopting the boilerplate
 
-`AGENTS.md` is a template. After installing, fill in its **Project map** and **Commands** sections with your project's real paths and commands, and delete any section that does not apply. Keep the content under `.opencode/`, `.specify/` and `.audits/` in sync when you change your agent setup.
+`AGENTS.md` is a template. After installing, fill in its **Project map** and **Commands** sections with your project's real paths and commands, and delete any section that does not apply. Keep the content under `.opencode/`, `.specify/` and `.audits/` in sync when you change your agent setup. For a project that already has axion but no Spec Kit, run `/axion.adopt`. It establishes the constitution and fills in `AGENTS.md` without overwriting existing work.
 
 ## Third-party notices
 

@@ -67,6 +67,7 @@ considered.
 | `axion-docs` | Documentation: READMEs, quickstarts, how-tos, reference docs, design docs, ADRs, runbooks and changelogs grounded in the code |
 | `axion-git-workflow` | Git workflow: branches, atomic commits, Conventional Commits, review-ready PRs, safe merges and SemVer releases with a rollback plan |
 | `axion-observability` | Observability: structured logs, error handling, metrics, traces, health checks and actionable alerts, with stable fields and bounded retries |
+| `axion-speckit-adopt` | Adopt Spec Kit in an existing project: establish the constitution, fill in AGENTS.md placeholders and reconcile missing spec state |
 
 The shared contract in `.opencode/skills/references/parallel-subagents.md` is
 part of every skill, not optional advice.
@@ -98,6 +99,10 @@ command, and do not substitute a different runner.
 - Typecheck: `<command>`
 - Build: `<command>`
 - Dev stack start / stop: `<command>` / `<command>`
+
+### Adopting an existing project
+
+For a project that already has axion installed but does not yet use Spec Kit, run `/axion.adopt`. Use it when `.specify/memory/constitution.md` or `specs/` is missing; it establishes the constitution and fills in the placeholders above without overwriting existing work.
 
 ## Delegation contract
 

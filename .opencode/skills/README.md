@@ -21,6 +21,7 @@ Each skill folder has a `SKILL.md` with YAML frontmatter (`name` and a trigger-f
 | [`axion-docs/`](axion-docs/SKILL.md) | Write or update READMEs, quickstarts, how-tos, reference docs, design docs, ADRs, runbooks and changelogs grounded in the code |
 | [`axion-git-workflow/`](axion-git-workflow/SKILL.md) | Branches, atomic commits, Conventional Commits, review-ready PRs, safe merges and SemVer releases with a rollback plan |
 | [`axion-observability/`](axion-observability/SKILL.md) | Structured logs, error handling, metrics, traces, health checks and actionable alerts; stable fields, correlation IDs and bounded retries |
+| [`axion-speckit-adopt/`](axion-speckit-adopt/SKILL.md) | Adopt Spec Kit in an existing project: establish the constitution, fill in AGENTS.md placeholders and reconcile missing spec state |
 
 ## Progressive disclosure
 
@@ -39,6 +40,7 @@ Each skill folder has a `SKILL.md` with YAML frontmatter (`name` and a trigger-f
 - `axion-docs/` — `SKILL.md` only; doc types, grounding in code and the ADR/runbook templates are inline.
 - `axion-git-workflow/` — `SKILL.md` only; branching, Conventional Commits, PR gates and SemVer release/rollback steps are inline.
 - `axion-observability/` — `SKILL.md` only; logging fields, error mapping, metrics, traces, health checks and alert rules are inline.
+- `axion-speckit-adopt/`: `SKILL.md` only; the adoption workflow, safety rules and report format are inline.
 - [`references/audit-output.md`](references/audit-output.md) — the shared audit-file contract: `.audits/<area>/<YYYY-MM-DD>-<scope>.md`, frontmatter, headings, findings table and status rules. Every audit-producing skill links to it.
 
 ## Parallel subagents
@@ -60,10 +62,12 @@ The shared delegation contract lives in [`references/parallel-subagents.md`](ref
 | `axion-docs/` | doc type (README, ADR, runbook, changelog), audience, source file |
 | `axion-git-workflow/` | commit, PR, release/tag (+ rollback plan) |
 | `axion-observability/` | signal (logs, errors, metrics, traces, health/alert), system boundary |
+| `axion-speckit-adopt/` | project artifact, confirmation, missing-state item |
 
 ## History
 
 The skill set was consolidated from overlapping drafts: the targeted refactoring and whole-repo audit skills were merged into `axion-code-refactor` (dual-mode), visual-design references were folded into `axion-ui-design/`, and the repeated per-skill `## Parallel subagents` sections were reduced to the one shared contract above. Palettes have no single default — a project chooses one deliberately. The baseline was later expanded from seven to thirteen skills with `axion-code-review`, `axion-bug-fix`, `axion-api-design`, `axion-docs`, `axion-git-workflow` and `axion-observability`; the audit-producing skills write their reports to `.audits/` using the shared output contract linked above.
+A fourteenth skill, `axion-speckit-adopt`, was added later for adopting existing projects.
 
 ## Provenance
 
