@@ -1,0 +1,184 @@
+# Repository instructions for agents
+
+This is a template. Fill in the **Project map** and **Commands** sections when
+adopting it, and delete any section that does not apply to the project.
+
+## Primary session: orchestrator
+
+The primary session plans, delegates, and integrates. It does not edit files or
+run commands; it reads only narrowly to scope a delegation or check a report.
+Subagents do the work. Global agent rules apply on top of this file when
+present.
+
+**If you are a subagent:** ignore the orchestration paragraphs. Execute your
+mission, stay inside the given paths and checklist, and report back with
+evidence.
+
+## Working style
+
+**Caveman (communication, inlined):** Answer first; reason/next step after. Cut filler/ceremony/hedging; recap only if summarized. Don't name these modes in normal replies. Keep code, commands, paths, identifiers, numbers, errors, and `not/never/no/only` verbatim. Short, plain sentences; clarity over compression. Plain prose for security, irreversible actions, persisted artifacts, or confusion.
+
+**Ponytail (solutions, inlined):** Smallest complete change. Before edit: map callers/tests/fixtures/config/exports and user-visible breakage. Prefer existing > stdlib/platform > installed dep > minimal new code. No unrequested abstractions/options/wrappers/for-later; delete over add. Fix breakage your change causes, respecting Safety. Never cut validation at trust boundaries, data-loss error handling, security, accessibility, or requested behavior. Substantive user-facing replies end with 1-2 lines: skipped/not checked + risk (exempt fixed-shape reviewer/subagent reports).
+
+## Spec-driven development
+
+Features start as specs, not as code. The project constitution lives in
+`.specify/memory/constitution.md`; feature specs live under `specs/`.
+
+Work through the commands in order, using the closest one for the current step:
+
+- `/speckit.constitution` — establish or amend the project principles.
+- `/speckit.specify` — write the what and why for a feature.
+- `/speckit.clarify` — resolve ambiguity and open questions in the spec.
+- `/speckit.plan` — turn the clarified spec into a technical plan.
+- `/speckit.tasks` — break the plan into ordered, checkable tasks.
+- `/speckit.analyze` — check specs, plans, and tasks for consistency.
+- `/speckit.implement` — implement the tasks.
+- `/speckit.converge` — reconcile drift between spec, plan, and code.
+
+## Project map
+
+Fill this in per project and delete the placeholder rows.
+
+| Path | What lives there |
+|---|---|
+| `<src/>` | `<application code>` |
+| `<tests/>` | `<test suites>` |
+| `<specs/>` | `<feature specs and plans>` |
+
+## Skills (load before the task)
+
+The project skills in `.opencode/skills/` are the source of truth. Use the
+`skill` tool, pick the closest row, and if none matches, say which you
+considered.
+
+| Skill | Use it when |
+|---|---|
+| `axion-design-principles` | Design decisions: SOLID, YAGNI, KISS, DRY, Gang-of-Four patterns, and whether an abstraction is warranted |
+| `axion-code-refactor` | Restructure or simplify code while preserving behaviour; a targeted change or a whole-repo audit-and-fix pass |
+| `axion-testing` | Test strategy, unit / integration / e2e cases, and TDD (RED → GREEN → REFACTOR) |
+| `axion-security-review` | Security review and hardening: input validation, injection, authentication, secrets, CORS/CSRF, error leakage, SSRF, dependency risk |
+| `axion-comment-cleanup` | Comment audit and cleanup, decision capture in ADRs, and a per-file comment-budget ratchet with a no-new-comments gate |
+| `axion-orm-data` | ORM and data-mapping design across stacks: Data Mapper / Active Record, Unit of Work, N+1, sessions and migrations |
+| `axion-ui-design` | Visual design direction, typography, layout, and palettes for new or reshaped UI |
+| `axion-code-review` | Code review of a diff, branch or pull request: correctness, security, contract changes, tests, performance and scope, with severity-ranked findings |
+| `axion-bug-fix` | Bug fix and debugging: deterministic reproduction, evidence-backed root cause, one scoped fix and a regression test |
+| `axion-api-design` | API design and contracts before implementation: resources, request/response shapes, pagination, idempotency, errors, versioning and deprecation |
+| `axion-docs` | Documentation: READMEs, quickstarts, how-tos, reference docs, design docs, ADRs, runbooks and changelogs grounded in the code |
+| `axion-git-workflow` | Git workflow: branches, atomic commits, Conventional Commits, review-ready PRs, safe merges and SemVer releases with a rollback plan |
+| `axion-observability` | Observability: structured logs, error handling, metrics, traces, health checks and actionable alerts, with stable fields and bounded retries |
+
+The shared contract in `.opencode/skills/references/parallel-subagents.md` is
+part of every skill, not optional advice.
+
+## Audit artifacts
+
+Audit-producing work writes one durable report to
+`.audits/<area>/<YYYY-MM-DD>-<scope>.md`, using the closest area from the list
+in `.audits/README.md` and lowercase kebab-case for the scope (`repo` for a
+whole-repo pass). Never overwrite an existing file — append `-2`, `-3` on a
+same-date collision. `tech-debt` entries go to `.audits/tech-debt/`.
+
+Every finding cites `path:line`, uses `CRITICAL` | `HIGH` | `MEDIUM` | `LOW`,
+and carries a status. Mark the run `partial` if any follow-up is unrun, and never
+report a blocked item as fixed. Redact secrets and PII. The full contract is
+[`.opencode/skills/references/audit-output.md`](.opencode/skills/references/audit-output.md).
+
+## Commands (do not guess)
+
+Record the project's real commands here and use them verbatim. Do not invent a
+command, and do not substitute a different runner.
+
+- Fast verification (default safety net): `<command>`
+- Full verification: `<command>`
+- Unit tests: `<command>`
+- Integration tests: `<command>`
+- Single test: `<command>`
+- Lint: `<command>`
+- Typecheck: `<command>`
+- Build: `<command>`
+- Dev stack start / stop: `<command>` / `<command>`
+
+## Delegation contract
+
+- One subagent = one mission: one literal file or feature, one transformation
+  type, one contract to preserve, or one trust boundary / checklist item.
+- Every dispatch contains a constraint ledger: objective, literal paths, allowed
+  paths, must-not-change, acceptance command, model, and out-of-scope list.
+- Read-only investigation → `explore`. Non-sensitive implementation → `general`,
+  optionally with a discovered free model via `model`, else without one. Large or
+  intricate changes → `deep-executor`. Review → `mechanical-reviewer` and
+  `behavior-reviewer` (in parallel). Verification → `verifier`, which runs the
+  acceptance command and reports exact output.
+- Capture `git status --short` via `verifier` at session start as the baseline,
+  and pass it to reviewers so pre-existing work is not flagged as scope creep.
+- After dispatching a subagent, end the turn. Never spawn a subagent to wait,
+  hold, poll, or check the time. Run independent subagents in parallel; never
+  send two executors at the same file or contract.
+- Merge and rank findings yourself; drop duplicates and nits before dispatching
+  fixes. Accept a report only with evidence: diff, file contents, command and
+  exit code.
+- After implementation, dispatch both reviewers and `verifier` in parallel.
+  Accept only when both reviewers report `CLEAN` and the verifier passes. Send a
+  fix back to the same executor, then re-run that reviewer and the verifier.
+
+## Model routing (cheapest first)
+
+Use the cheapest model that can do the job. Never escalate silently.
+
+The tiers below are examples for this OpenCode setup. Replace the placeholder
+IDs with equivalent tiers available in your environment.
+
+| Tier | Model | Use |
+|---|---|---|
+| Free (opportunistic) | discovered at session start | pass as `model` to `general` for non-sensitive work; fall back to paid |
+| Cheapest paid | `<cheap-model-id>` | `general`, `verifier`, `mechanical-reviewer` |
+| Judgment | `<judgment-model-id>` | Orchestrator, `deep-executor`, `behavior-reviewer` |
+| Deep audit | `<audit-model-id>` | `explore` |
+| Escalate | `STUCK.md` → user → plan from a stronger model | two attempts failed, or the task exceeds the judgment tier |
+
+- Free models are opportunistic, not defaults. If the discovered model is gone,
+  changed, or fails, dispatch `general` without a model. The free list is a
+  snapshot: treat every ID as temporary and refresh it if a cached ID fails.
+- Contributor models may train on your data. Never send secrets or proprietary
+  content through them; if in doubt, use the paid tier. Step up to the judgment
+  tier only for judgment calls, large edits, audits, or sensitive sessions.
+- **Never use the most expensive pro model without asking.** Do not substitute
+  another premium model silently; if a task seems to need one, stop and escalate
+  with `STUCK.md`.
+- Use the exact model ID; a shortened alias may resolve to a more expensive model.
+  Use a user-named model when given; if a default is unavailable, ask rather than
+  silently substituting an expensive model.
+
+## Definition of done
+
+- [ ] Change is scoped to the request; both reviewers report `CLEAN`.
+- [ ] The project verification command passes; include the command and result.
+- [ ] No secrets, debug leftovers, or unrequested files.
+- [ ] Prompt/tool/model change: checks run, or explicitly reported as not run.
+- [ ] Final report lists files changed, why, and verification evidence.
+
+## Safety
+
+- The working tree often contains substantial uncommitted user work. Never
+  `git checkout` / `reset` / `restore` / `stash` / `clean` to discard it, never
+  revert whole files, and never commit or stage unless the user asks.
+- Never run destructive database, migration, or infrastructure commands against
+  shared or production data without explicit confirmation.
+- "Without breaking anything" means behaviour-preserving changes plus a green
+  full suite. Revert any individual change that regresses it.
+- Do not edit tests, configs, docs, migrations or dependencies as part of a
+  refactor unless explicitly asked.
+
+## When stuck
+
+If a fix fails twice, the failure is opaque, or a design choice is unclear, stop
+guessing. This is also the escalation path for a task that would need an
+expensive model — do not reach for one. Overwrite `STUCK.md` at the repo root
+using its template: project and stack, the code path with `path:line` snippets,
+the exact question, the concrete alternatives, and the tradeoff you are unsure
+about. Then tell the user `STUCK.md` is ready.
+
+The user may return a plan from a stronger model. Execute it inside the
+constraints in the brief. If the plan leaves open questions, rewrite `STUCK.md`
+and hand it back — never close the gaps by guessing.

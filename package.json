@@ -1,0 +1,31 @@
+{
+  "name": "axion-dev",
+  "version": "0.1.0",
+  "description": "axion-dev installs a reusable set of AI coding-agent instructions into a project with one command.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "axion-dev": "./bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aobalitaan/axion-dev.git"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    ".opencode/",
+    ".specify/",
+    ".audits/",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}
