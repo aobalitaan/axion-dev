@@ -120,12 +120,14 @@ For a project that already has axion installed but does not yet use Spec Kit, ru
   type, one contract to preserve, or one trust boundary / checklist item.
 - Every dispatch contains a constraint ledger: objective, literal paths, allowed
   paths, must-not-change, acceptance command, model, and out-of-scope list.
-- A `deep-executor` may fan out. When a phase contains independent slices, split
-  it by disjoint file paths, contracts or trust boundaries and dispatch several
-  child `deep-executor` agents in parallel instead of doing the whole phase
-  alone. Fan out only when each slice has its own objective, allowed paths and
-  acceptance command. Never give two children the same file or contract. Child
-  executors do not fan out further; depth stops at two levels.
+- Any implementation subagent may fan out, not just `deep-executor`. When a
+  phase contains independent slices, split it by disjoint file paths, contracts
+  or trust boundaries and dispatch several child executors in parallel instead
+  of doing the whole phase alone. Use the same executor type for children, or a
+  narrower one when the slice allows. Fan out only when each slice has its own
+  objective, allowed paths and acceptance command. Never give two children the
+  same file or contract. Children do not fan out further; depth stops at two
+  levels.
 - The parent integrates child reports, resolves overlaps, runs the phase
   verification command and reports one result with evidence from each child.
   Reject a child report without diff, file contents, command and exit code.
