@@ -38,7 +38,7 @@ docstrings are reported separately (see `taxonomy.md`).
 ## Commands
 
 ```bash
-S=.opencode/skills/axion-comment-cleanup/scripts/comment_audit.py
+S=skills/axion-comment-cleanup/scripts/comment_audit.py
 
 python $S --paths src --md          # summary by area
 python $S --paths src --list        # file:line:text working sheet
@@ -63,7 +63,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / ".opencode/skills/axion-comment-cleanup/scripts/comment_audit.py"
+SCRIPT = ROOT / "skills/axion-comment-cleanup/scripts/comment_audit.py"
 
 
 def test_comment_budget_does_not_grow():
@@ -82,7 +82,7 @@ Caveats worth knowing:
   absent the script falls back to an approximate scanner. Run the gate where the
   count was frozen (host or the JS job), or freeze with the same command that
   gates.
-- If you prefer tests not to depend on `.opencode/`, copy
+- If you prefer tests not to depend on `skills/`, copy
   `comment_audit.py` + `count_comments.mjs` to `tools/comments/` and point both
   the test and the docs there. One copy, not two.
 - Do not add a new dependency for this. `tokenize` and the installed ESLint are
@@ -184,7 +184,7 @@ Add the gate where the suite runs. For GitHub Actions:
 
 ```yaml
 - name: Comment budget
-  run: python .opencode/skills/axion-comment-cleanup/scripts/comment_audit.py --paths src --check
+  run: python skills/axion-comment-cleanup/scripts/comment_audit.py --paths src --check
 - name: JS lint
   run: npm run lint
 ```
@@ -196,7 +196,7 @@ Pre-commit, if the team uses it:
   hooks:
     - id: comment-budget
       name: comment budget
-      entry: python .opencode/skills/axion-comment-cleanup/scripts/comment_audit.py --paths src --check
+      entry: python skills/axion-comment-cleanup/scripts/comment_audit.py --paths src --check
       language: system
       pass_filenames: false
 ```

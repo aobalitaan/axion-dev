@@ -5,7 +5,7 @@ that lives only in a chat transcript is lost; a finding in a predictable path is
 reviewable, linkable, and diffable.
 
 This folder is the canonical location. Skills link to it through
-[`.opencode/skills/references/audit-output.md`](../.opencode/skills/references/audit-output.md);
+[`skills/references/audit-output.md`](../skills/references/audit-output.md);
 the contract is the same.
 
 If a global or repo ignore rule hides `.audits/`, add `!.audits/` and

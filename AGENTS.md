@@ -48,7 +48,7 @@ Fill this in per project and delete the placeholder rows.
 
 ## Skills (load before the task)
 
-The project skills in `.opencode/skills/` are the source of truth. Use the
+The project skills in `skills/` are the source of truth. Use the
 `skill` tool, pick the closest row, and if none matches, say which you
 considered.
 
@@ -69,7 +69,7 @@ considered.
 | `axion-observability` | Observability: structured logs, error handling, metrics, traces, health checks and actionable alerts, with stable fields and bounded retries |
 | `axion-speckit-adopt` | Adopt Spec Kit in an existing project: establish the constitution, fill in AGENTS.md placeholders and reconcile missing spec state |
 
-The shared contract in `.opencode/skills/references/parallel-subagents.md` is
+The shared contract in `skills/references/parallel-subagents.md` is
 part of every skill, not optional advice.
 
 ## Audit artifacts
@@ -83,7 +83,7 @@ same-date collision. `tech-debt` entries go to `.audits/tech-debt/`.
 Every finding cites `path:line`, uses `CRITICAL` | `HIGH` | `MEDIUM` | `LOW`,
 and carries a status. Mark the run `partial` if any follow-up is unrun, and never
 report a blocked item as fixed. Redact secrets and PII. The full contract is
-[`.opencode/skills/references/audit-output.md`](.opencode/skills/references/audit-output.md).
+[`skills/references/audit-output.md`](skills/references/audit-output.md).
 
 ## Commands (do not guess)
 
@@ -124,16 +124,15 @@ For a project that already has axion installed but does not yet use Spec Kit, ru
 - Merge and rank findings yourself; drop duplicates and nits before dispatching
   fixes. Accept a report only with evidence: diff, file contents, command and
   exit code.
-- Review depth is proportional to risk:
-  - Tier 0, docs-only or single-file config with no behaviour change: run the
-    project verification command directly. No reviewer or verifier subagent.
-  - Tier 1, normal code change with tests: one reviewer, mechanical or behavior
-    as fits the change, plus `verifier` when an acceptance command exists.
-  - Tier 2, security-sensitive, cross-cutting or large change: both reviewers
-    and `verifier` in parallel.
-- Accept only when the required reviewers report `CLEAN` and the verifier passes.
-- Send a fix back to the same executor. Re-run only the reviewer that found the
-  issue and the verifier once. Do not repeat the full cycle for a small fix.
+- Verification is the default gate. Run the project verification command
+  yourself and report the exact command and result. Do not spawn a reviewer
+  or verifier subagent for routine work.
+- Spawn a reviewer only when the user asks, or when the change touches
+  security or auth, crosses module boundaries, or is large enough that one
+  review pass cannot hold it in context. Use one reviewer, and two only for a
+  security-sensitive large change.
+- If a reviewer is used, send fixes back to the same executor and re-run only
+  that reviewer. Do not re-run a full gate for a small fix.
 - Batch related, non-overlapping edits with the same contract and risk into one
   mission instead of one subagent per file.
 
@@ -167,7 +166,7 @@ IDs with equivalent tiers available in your environment.
 
 ## Definition of done
 
-- [ ] Change is scoped to the request; reviewers required by the risk tier report `CLEAN`.
+- [ ] Change is scoped to the request; any reviewer used reports `CLEAN`.
 - [ ] The project verification command passes; include the command and result.
 - [ ] No secrets, debug leftovers, or unrequested files.
 - [ ] Prompt/tool/model change: checks run, or explicitly reported as not run.

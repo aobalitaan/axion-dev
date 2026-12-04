@@ -1,6 +1,6 @@
 # Project skills
 
-Reference-only guidance in `.opencode/skills/` — Markdown instructions plus two dependency-free helper scripts for comment counting. OpenCode loads these skills from the repo root, so they are discoverable from anywhere in the project.
+Reference-only guidance in `skills/` — Markdown instructions plus two dependency-free helper scripts for comment counting. OpenCode loads these skills from the repo root, so they are discoverable from anywhere in the project.
 
 Each skill folder has a `SKILL.md` with YAML frontmatter (`name` and a trigger-focused `description`). That file is the gate and quick reference; deeper material lives in `references/` and is read only when the task needs it (progressive disclosure).
 

@@ -45,8 +45,8 @@ caution at the first, the effort at the second.
    `npm run typecheck`, `npm run build`).
 2. Count, do not guess:
    ```bash
-   python .opencode/skills/axion-comment-cleanup/scripts/comment_audit.py --paths <scope> --md
-   python .opencode/skills/axion-comment-cleanup/scripts/comment_audit.py --paths <scope> --list
+   python skills/axion-comment-cleanup/scripts/comment_audit.py --paths <scope> --md
+   python skills/axion-comment-cleanup/scripts/comment_audit.py --paths <scope> --list
    ```
    The script counts Python exactly (stdlib `tokenize`) and JS/TS exactly
    through the project's own ESLint. Directives, licence headers, doc blocks and
@@ -191,13 +191,13 @@ rule code: `references/lint-and-ratchet.md`.
 The sweep is not done until it can be repeated. In the same change, confirm the
 repo has:
 
-- this skill at `.opencode/skills/axion-comment-cleanup/` — the skill is the
+- this skill at `skills/axion-comment-cleanup/` — the skill is the
   entry point; there is no duplicate command file,
 - `.comment-budget.json` frozen at the post-sweep counts,
 - one enforcement point per language (the project's test runner or CI step; the project's linter),
 - `docs/adr/README.md` + `0000-template.md` once the first ADR exists,
 - the debt ledger if the repo has no issue tracker,
-- an index row in `.opencode/skills/README.md` and the `AGENTS.md` table.
+- an index row in `skills/README.md` and the `AGENTS.md` table.
 
 If any piece is missing, add it now — that is part of the deliverable, not
 scope creep.

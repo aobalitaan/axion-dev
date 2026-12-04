@@ -1,6 +1,6 @@
 # Skills — sources
 
-Provenance for the skills in `.opencode/skills/`. Most are locally written; the visual-design references are adapted from the upstream projects listed below. External standards are named for attribution, but no third-party skill text was copied.
+Provenance for the skills in `skills/`. Most are locally written; the visual-design references are adapted from the upstream projects listed below. External standards are named for attribution, but no third-party skill text was copied.
 
 ## Locally written skills
 

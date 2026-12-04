@@ -20,7 +20,8 @@
   "files": [
     "bin/",
     "lib/",
-    ".opencode/",
+    "skills/",
+    "commands/",
     ".specify/",
     ".audits/",
     "AGENTS.md",
