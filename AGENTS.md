@@ -38,6 +38,14 @@ Work through the commands in order, using the closest one for the current step:
 - `/speckit.implement` — implement the tasks.
 - `/speckit.converge` — reconcile drift between spec, plan, and code.
 
+### Test-first rule
+
+For every behavior change, including bug fixes: write the smallest failing
+test before implementation. Prove it fails for the expected reason (RED),
+implement only enough to pass (GREEN), then refactor while green. Record both
+RED and GREEN results. Never mark a behavior task done before its test has gone
+RED then GREEN. Pure docs or config edits with no behavior change need no test.
+
 ## Project map
 
 Fill this in per project and delete the placeholder rows.
