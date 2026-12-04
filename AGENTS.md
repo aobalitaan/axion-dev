@@ -126,8 +126,12 @@ For a project that already has axion installed but does not yet use Spec Kit, ru
   of doing the whole phase alone. Use the same executor type for children, or a
   narrower one when the slice allows. Fan out only when each slice has its own
   objective, allowed paths and acceptance command. Never give two children the
-  same file or contract. Children do not fan out further; depth stops at two
-  levels.
+  same file or contract. Depth is counted from the original orchestrator:
+  level 0 orchestrator, level 1 executor, level 2 children. A level 2 agent
+  must not delegate implementation; it executes its slice itself and reports.
+  If work remains after the level 2 reports, the level 1 parent does it
+  serially instead of spawning another layer. Do not wrap or rename a dispatch
+  to hide its depth. Never delegate just to avoid doing the work yourself.
 - The parent integrates child reports, resolves overlaps, runs the phase
   verification command and reports one result with evidence from each child.
   Reject a child report without diff, file contents, command and exit code.
