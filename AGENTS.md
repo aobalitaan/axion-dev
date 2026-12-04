@@ -124,13 +124,17 @@ For a project that already has axion installed but does not yet use Spec Kit, ru
 - Merge and rank findings yourself; drop duplicates and nits before dispatching
   fixes. Accept a report only with evidence: diff, file contents, command and
   exit code.
-- Verification is the default gate. Run the project verification command
-  yourself and report the exact command and result. Do not spawn a reviewer
-  or verifier subagent for routine work.
-- Spawn a reviewer only when the user asks, or when the change touches
-  security or auth, crosses module boundaries, or is large enough that one
-  review pass cannot hold it in context. Use one reviewer, and two only for a
-  security-sensitive large change.
+- Choose the smallest gate that can actually catch a regression for the change
+  in front of you. Do not apply a gate by habit.
+- No gate: pure prose, comment, naming or formatting edits with no executable
+  behaviour. State in the final report that checks were not run and why.
+- Verification only: code, config, templates or executable docs changed. Run
+  the project verification command yourself and report the command and result.
+  Do not spawn a `verifier` subagent for routine work.
+- Reviewer: only when the user asks, or when the change touches security or
+  auth, crosses module boundaries, or is large enough that one pass cannot hold
+  it in context. Use one reviewer, and two only for a security-sensitive large
+  change. A reviewer does not replace verification when verification applies.
 - If a reviewer is used, send fixes back to the same executor and re-run only
   that reviewer. Do not re-run a full gate for a small fix.
 - Batch related, non-overlapping edits with the same contract and risk into one
