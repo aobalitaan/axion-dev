@@ -115,17 +115,27 @@ For a project that already has axion installed but does not yet use Spec Kit, ru
   intricate changes → `deep-executor`. Review → `mechanical-reviewer` and
   `behavior-reviewer` (in parallel). Verification → `verifier`, which runs the
   acceptance command and reports exact output.
-- Capture `git status --short` via `verifier` at session start as the baseline,
-  and pass it to reviewers so pre-existing work is not flagged as scope creep.
+- Capture `git status --short` at session start as the baseline when review or
+  verification will run, and pass it to reviewers so pre-existing work is not
+  flagged as scope creep.
 - After dispatching a subagent, end the turn. Never spawn a subagent to wait,
   hold, poll, or check the time. Run independent subagents in parallel; never
   send two executors at the same file or contract.
 - Merge and rank findings yourself; drop duplicates and nits before dispatching
   fixes. Accept a report only with evidence: diff, file contents, command and
   exit code.
-- After implementation, dispatch both reviewers and `verifier` in parallel.
-  Accept only when both reviewers report `CLEAN` and the verifier passes. Send a
-  fix back to the same executor, then re-run that reviewer and the verifier.
+- Review depth is proportional to risk:
+  - Tier 0, docs-only or single-file config with no behaviour change: run the
+    project verification command directly. No reviewer or verifier subagent.
+  - Tier 1, normal code change with tests: one reviewer, mechanical or behavior
+    as fits the change, plus `verifier` when an acceptance command exists.
+  - Tier 2, security-sensitive, cross-cutting or large change: both reviewers
+    and `verifier` in parallel.
+- Accept only when the required reviewers report `CLEAN` and the verifier passes.
+- Send a fix back to the same executor. Re-run only the reviewer that found the
+  issue and the verifier once. Do not repeat the full cycle for a small fix.
+- Batch related, non-overlapping edits with the same contract and risk into one
+  mission instead of one subagent per file.
 
 ## Model routing (cheapest first)
 
@@ -157,7 +167,7 @@ IDs with equivalent tiers available in your environment.
 
 ## Definition of done
 
-- [ ] Change is scoped to the request; both reviewers report `CLEAN`.
+- [ ] Change is scoped to the request; reviewers required by the risk tier report `CLEAN`.
 - [ ] The project verification command passes; include the command and result.
 - [ ] No secrets, debug leftovers, or unrequested files.
 - [ ] Prompt/tool/model change: checks run, or explicitly reported as not run.
